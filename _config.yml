@@ -13,6 +13,7 @@ url: "https://office.musakolaw.com"
 # --- 事務所の情報（ヘッダー・フッター・各ページに表示されます） ---------
 office:
   name: 武蔵小山法律事務所
+  tagline: "品川区の弁護士（武蔵小山駅徒歩3分）"
   name_en: MUSASHIKOYAMA LAW OFFICE
   lawyer: 松本 常広
   postal: "〒142-0061"
