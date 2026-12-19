@@ -1,0 +1,16 @@
+{%- comment -%} 下層ページのタイトル帯。include.en / include.title / include.lead / include.crumb_label / include.crumb_url {%- endcomment -%}
+<section class="page-band">
+  <div class="wrap">
+    <ol class="breadcrumb">
+      <li><a href="{{ '/' | relative_url }}">トップ</a></li>
+      {%- if include.crumb_label %}
+      <li><a href="{{ include.crumb_url | relative_url }}">{{ include.crumb_label }}</a></li>
+      {%- endif %}
+      <li aria-current="page">{{ include.crumb | default: include.title }}</li>
+    </ol>
+    <p class="eyebrow">{{ include.en }}</p>
+    <h1 class="page-title">{{ include.title }}</h1>
+    {%- if include.lead %}<p class="page-lead">{{ include.lead }}</p>{% endif %}
+    {{ include.extra }}
+  </div>
+</section>

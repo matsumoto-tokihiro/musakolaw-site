@@ -1,0 +1,45 @@
+---
+title: コラム
+nav: columns
+description: 暮らしや仕事のなかで出会う法律の疑問について、武蔵小山法律事務所の弁護士 松本常広がわかりやすく解説します。
+---
+{% include page-band.html en="COLUMN" title="コラム" lead="暮らしや仕事のなかで出会う法律の疑問について、弁護士 松本常広がわかりやすく解説します。" %}
+<div class="wrap col-layout">
+  {% include column-chips.html %}
+  <div class="col-columns">
+    <div class="col-main">
+      {%- if paginator.posts.size > 0 %}
+        {%- assign skip = 0 %}
+        {%- if paginator.page == 1 %}
+          {% include column-card.html post=paginator.posts.first featured=true %}
+          {%- assign skip = 1 %}
+        {%- endif %}
+        {%- if paginator.posts.size > skip %}
+        <div class="card-grid card-grid--fill">
+          {%- for p in paginator.posts offset: skip %}
+          {% include column-card.html post=p %}
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- if paginator.total_pages > 1 %}
+        <nav class="pager" aria-label="ページ送り">
+          {%- if paginator.previous_page %}
+          <a class="prev" href="{{ paginator.previous_page_path | relative_url }}">← 前へ</a>
+          {%- else %}<span class="off">← 前へ</span>{% endif %}
+          {%- for n in (1..paginator.total_pages) %}
+            {%- if n == 1 %}{% assign path = '/columns/' %}{% else %}{% assign path = site.paginate_path | replace: ':num', n %}{% endif %}
+            <a class="num" href="{{ path | relative_url }}"{% if n == paginator.page %} aria-current="page"{% endif %}>{{ n }}</a>
+          {%- endfor %}
+          {%- if paginator.next_page %}
+          <a class="next" href="{{ paginator.next_page_path | relative_url }}">次へ →</a>
+          {%- else %}<span class="off">次へ →</span>{% endif %}
+        </nav>
+        {%- endif %}
+      {%- else %}
+      <div class="col-empty">コラムは準備中です。</div>
+      {%- endif %}
+      {% include column-note.html %}
+    </div>
+    {% include column-sidebar.html %}
+  </div>
+</div>

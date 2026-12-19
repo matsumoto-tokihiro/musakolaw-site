@@ -1,0 +1,14 @@
+{%- assign items = site.data.news -%}
+{%- if include.limit -%}{%- assign items = site.data.news | slice: 0, include.limit -%}{%- endif -%}
+{%- if items.size > 0 %}
+<ul class="news-list">
+  {%- for n in items %}
+  <li>
+    <time>{{ n.date | date: "%Y.%m.%d" }}</time>
+    <span class="news-title">{% if n.url %}<a href="{% if n.url contains '://' %}{{ n.url }}{% else %}{{ n.url | relative_url }}{% endif %}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="news-empty">現在、お知らせはありません。</p>
+{%- endif %}

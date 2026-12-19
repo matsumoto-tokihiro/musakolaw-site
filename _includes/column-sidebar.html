@@ -1,0 +1,29 @@
+<aside class="col-side">
+  <section class="side-box">
+    <h2>執筆者</h2>
+    <div class="author">
+      <img src="{{ '/assets/img/lawyer-tight.jpg' | relative_url }}" alt="弁護士 松本常広" width="84" height="104" loading="lazy">
+      <div>
+        <strong>松本 常広</strong>
+        <small>代表弁護士<br>東京弁護士会所属</small>
+      </div>
+    </div>
+    <p>武蔵小山で開業して10年余り。地域の方から寄せられるご相談をもとに、身近な法律問題をわかりやすくお伝えします。</p>
+    <a class="link-more" href="{{ '/#lawyer' | relative_url }}">弁護士紹介を見る →</a>
+  </section>
+  <section class="side-box side-cats">
+    <h2>分野から探す</h2>
+    <ul>
+      {%- for c in site.data.categories %}
+      <li><a href="{{ '/columns/category/' | append: c.slug | append: '/' | relative_url }}"{% if include.current == c.slug %} aria-current="page"{% endif %}>{{ c.name }}<span aria-hidden="true">→</span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="side-cta">
+    <h2>ご自身のケースについて<br>相談したい方へ</h2>
+    <p>コラムでは一般的な考え方をご紹介しています。具体的なご事情に合わせたアドバイスは、法律相談でお伝えします。</p>
+    <p class="fee">初回相談 1時間5,500円（税込）</p>
+    <a class="side-tel" href="tel:{{ site.office.tel_link }}"><small>お電話でのご予約</small><strong>{{ site.office.tel }}</strong></a>
+    <a class="side-form" href="{{ '/contact/' | relative_url }}">フォームでご相談予約 →</a>
+  </section>
+</aside>

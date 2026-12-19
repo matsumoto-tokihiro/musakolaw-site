@@ -1,0 +1,70 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "name", page.category | first -%}
+<section class="page-band post-band">
+  <div class="wrap">
+    <ol class="breadcrumb">
+      <li><a href="{{ '/' | relative_url }}">トップ</a></li>
+      <li><a href="{{ '/columns/' | relative_url }}">コラム</a></li>
+      {%- if cat %}<li><a href="{{ '/columns/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a></li>{% endif %}
+      <li aria-current="page">{{ page.title | truncate: 30 }}</li>
+    </ol>
+    <p class="eyebrow">COLUMN</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <div class="card-meta">
+      {%- if cat %}<a class="cat-label" href="{{ '/columns/category/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a>{% endif %}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      {%- if page.updated %}<span class="updated">（更新：{{ page.updated | date: "%Y.%m.%d" }}）</span>{% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap col-layout">
+  <div class="col-columns">
+    <div class="col-main">
+      <article class="article">
+        {%- if page.image and page.image != "/assets/img/ogp.jpg" %}
+        <figure class="article-eyecatch"><img src="{{ page.image | relative_url }}" alt=""></figure>
+        {%- endif %}
+        <div class="prose">
+          {{ content }}
+        </div>
+        <div class="article-foot">
+          <p class="article-note">このコラムは、掲載日時点の法令や裁判例をもとにした一般的な情報提供であり、個別の事案についての法的助言ではありません。具体的なご事情については、法律相談でお尋ねください。</p>
+          <div class="article-author">
+            <img src="{{ '/assets/img/lawyer-tight.jpg' | relative_url }}" alt="弁護士 松本常広" width="96" height="120" loading="lazy">
+            <div>
+              <small>この記事を書いた弁護士</small>
+              <strong>松本 常広</strong>
+              <p>武蔵小山法律事務所 代表弁護士（東京弁護士会所属）。2014年に武蔵小山で開業し、相続、離婚、不動産、労働、企業法務など、地域の方や中小企業からのご相談をお受けしています。</p>
+            </div>
+          </div>
+          <nav class="post-nav" aria-label="前後の記事">
+            {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | truncate: 28 }}</a>{% else %}<span></span>{% endif %}
+            {%- if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | truncate: 28 }} →</a>{% endif %}
+          </nav>
+        </div>
+      </article>
+
+      {%- assign related = site.posts | where: "category", page.category %}
+      {%- assign shown = 0 %}
+      {%- capture related_html %}
+        {%- for p in related %}
+          {%- if p.url != page.url and shown < 3 %}
+          {% include column-card.html post=p %}
+          {%- assign shown = shown | plus: 1 %}
+          {%- endif %}
+        {%- endfor %}
+      {%- endcapture %}
+      {%- if shown > 0 %}
+      <section class="related">
+        <h2>同じ分野のコラム</h2>
+        <div class="card-grid card-grid--fill">{{ related_html }}</div>
+      </section>
+      {%- endif %}
+      <p><a class="link-more" href="{{ '/columns/' | relative_url }}">← コラムの一覧に戻る</a></p>
+    </div>
+    {% include column-sidebar.html current=cat.slug %}
+  </div>
+</div>

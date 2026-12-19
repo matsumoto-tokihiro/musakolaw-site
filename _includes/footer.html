@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-info">
+        <strong>{{ site.office.name }}</strong>
+        <span>{{ site.office.postal }} {{ site.office.address }}</span>
+        <span>TEL <a href="tel:{{ site.office.tel_link }}">{{ site.office.tel }}</a>　FAX {{ site.office.fax }}</span>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="{{ '/#areas' | relative_url }}">取扱分野</a>
+        <a href="{{ '/#access' | relative_url }}">事務所案内・アクセス</a>
+        <a href="{{ '/#lawyer' | relative_url }}">弁護士紹介</a>
+        <a href="{{ '/news/' | relative_url }}">お知らせ</a>
+        <a href="{{ '/#fees' | relative_url }}">弁護士費用</a>
+        <a href="{{ '/contact/' | relative_url }}">お問い合わせ</a>
+        <a href="{{ '/#flow' | relative_url }}">ご相談の流れ</a>
+        <a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>
+        <a href="{{ '/columns/' | relative_url }}">コラム</a>
+      </nav>
+    </div>
+    <p class="copyright">© {{ site.office.since }} Musashikoyama Law Office</p>
+  </div>
+</footer>

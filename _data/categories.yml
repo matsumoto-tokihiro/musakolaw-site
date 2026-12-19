@@ -1,0 +1,34 @@
+# コラムのカテゴリ（分野）
+# コラムの記事ファイルの category: には、下の name をそのまま書いてください。
+#   name  … 表示名（記事ファイルに書く名前）
+#   slug  … カテゴリ別ページのURLに使う英字（変更しないでください）
+#   label … 記事に画像がないときに表示する、サムネイルの文字
+#   en    … サムネイルの下に小さく表示する英字
+- name: 相続・遺言
+  slug: souzoku
+  label: 相続
+  en: INHERITANCE
+- name: 離婚・親子
+  slug: rikon
+  label: 離婚
+  en: FAMILY
+- name: 不動産・賃貸
+  slug: fudosan
+  label: 不動産
+  en: REAL ESTATE
+- name: 労働問題
+  slug: roudou
+  label: 労働
+  en: LABOR
+- name: 企業法務
+  slug: kigyou
+  label: 企業法務
+  en: CORPORATE
+- name: 成年後見
+  slug: kouken
+  label: 成年後見
+  en: GUARDIANSHIP
+- name: その他
+  slug: sonota
+  label: 法律
+  en: LAW

@@ -1,0 +1,5 @@
+{%- assign cat = site.data.categories | where: "name", include.post.category | first -%}
+<div class="card-meta">
+  {%- if cat %}<span class="cat-label">{{ cat.name }}</span>{% elsif include.post.category %}<span class="cat-label">{{ include.post.category }}</span>{% endif %}
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+</div>

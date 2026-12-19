@@ -1,0 +1,88 @@
+# ============================================================
+#  武蔵小山法律事務所 サイト設定
+#  ※このファイルを変更したときは、反映まで数分かかります。
+# ============================================================
+
+# --- サイトの基本情報 -------------------------------------------
+title: 武蔵小山法律事務所
+description: 武蔵小山駅から徒歩3分。相続・遺言、離婚・親子、不動産・賃貸トラブル、労働問題、企業法務・顧問契約などのご相談をお受けしている、品川区の地域密着の法律事務所です。平日20時まで・土曜もご相談いただけます。
+lang: ja_JP
+#  サイトのアドレス（サイトマップ、検索エンジン・SNS向けの情報に使われます）
+url: "https://office.musakolaw.com"
+
+# --- 事務所の情報（ヘッダー・フッター・各ページに表示されます） ---------
+office:
+  name: 武蔵小山法律事務所
+  name_en: MUSASHIKOYAMA LAW OFFICE
+  lawyer: 松本 常広
+  postal: "〒142-0061"
+  address: 東京都品川区小山台一丁目21番12号 栗山ビル1階
+  tel: 03-6426-1665
+  tel_link: "0364261665"
+  fax: 03-6303-1628
+  hours: 平日 9:00〜20:00／土曜 9:00〜17:00
+  hours_short: 平日 9:00–20:00／土曜 9:00–17:00
+  closed: 日曜・祝日
+  first_fee: 初回相談 1時間5,500円（税込）
+  since: 2014
+
+# --- Googleアナリティクス -----------------------------------------
+#  測定ID（G- で始まる文字列）を "" の中に入れてください。
+#  空のままなら、アナリティクスは読み込まれません。
+google_analytics: "G-20S42B58FQ"
+
+# --- お問い合わせフォーム（Googleフォーム） ----------------------------
+#  Googleフォーム「【事務所サイト】ご相談予約フォーム」
+#  （議員顧問のWorkspaceアカウントで作成）に送信する設定です。
+#  Googleフォームの質問を追加・削除したときは、README.md の
+#  「お問い合わせフォームの設定」の手順で値を調べ直してください。
+google_form:
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScvMZsBwdxb_G89k9vPAOwLeXqc80SuWC7N8hbtL_2HmkRcJg/formResponse"
+  entry:
+    name: "entry.1291450450"        # お名前
+    kana: "entry.1703537100"        # ふりがな
+    tel: "entry.531870091"          # 電話番号
+    email: "entry.1040542574"       # メールアドレス
+    contact: "entry.1031807624"     # ご希望の連絡方法
+    area: "entry.503336011"         # ご相談の分野
+    other_party: "entry.472282657"  # 相手方のお名前
+    date1: "entry.1921878759"       # 第1希望
+    date2: "entry.260948323"        # 第2希望
+    date3: "entry.1973327006"       # 第3希望
+    body: "entry.1608261958"        # ご相談内容の概要
+
+# --- コラム ---------------------------------------------------
+#  1ページに表示するコラムの数
+paginate: 10
+paginate_path: "/columns/page:num/"
+
+# --- ここから下は、通常は変更しません ------------------------------------
+permalink: /columns/:title/
+timezone: Asia/Tokyo
+future: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: 松本常広
+      nav: columns
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/img/ogp.jpg
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

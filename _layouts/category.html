@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "slug", page.category_slug | first -%}
+{%- assign posts = site.posts | where: "category", cat.name -%}
+{%- capture lead %}「{{ cat.name }}」に関するコラムの一覧です。{% endcapture -%}
+{% include page-band.html en="COLUMN" title=cat.name crumb_label="コラム" crumb_url="/columns/" lead=lead %}
+<div class="wrap col-layout">
+  {% include column-chips.html current=cat.slug %}
+  <div class="col-columns">
+    <div class="col-main">
+      {%- if posts.size > 0 %}
+      <div class="card-grid card-grid--fill">
+        {%- for p in posts %}
+        {% include column-card.html post=p %}
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <div class="col-empty">この分野のコラムは準備中です。</div>
+      {%- endif %}
+      {% include column-note.html %}
+    </div>
+    {% include column-sidebar.html current=cat.slug %}
+  </div>
+</div>

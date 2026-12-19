@@ -1,0 +1,211 @@
+---
+layout: default
+---
+{%- assign blank_html = '<span class="blank">［　］</span>' -%}
+<section class="page-band area-band">
+  <div class="wrap">
+    <ol class="breadcrumb">
+      <li><a href="{{ '/' | relative_url }}">トップ</a></li>
+      <li><a href="{{ '/#areas' | relative_url }}">取扱分野</a></li>
+      <li aria-current="page">{{ page.title }}</li>
+    </ol>
+    <p class="eyebrow">PRACTICE AREA {{ page.number }}｜{{ page.en }}</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="page-lead">{{ page.lead }}</p>
+  </div>
+</section>
+
+<nav class="area-nav" aria-label="取扱分野">
+  <div class="wrap chips">
+    <span class="chips-label">取扱分野</span>
+    {%- for a in site.data.areas %}
+    {%- capture url %}/areas/{{ a.slug }}/{% endcapture %}
+    <a class="chip" href="{{ url | relative_url }}"{% if url == page.permalink %} aria-current="page"{% endif %}>{{ a.number }} {{ a.name }}</a>
+    {%- endfor %}
+  </div>
+</nav>
+
+<section class="area-sec sec--beige">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">CONCERNS</p>
+      <h2 class="sec-title">こんなお悩みはありませんか</h2>
+    </div>
+    {%- if page.concern_groups %}
+    <div class="box-groups">
+      {%- for g in page.concern_groups %}
+      <div class="box">
+        <h3 class="group-title">{{ g.title }}</h3>
+        <ul class="check-list check-list--1">
+          {%- for t in g.items %}
+          <li>{% include check.svg.html %}<span>{{ t }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="box">
+      <ul class="check-list">
+        {%- for t in page.concerns %}
+        <li>{% include check.svg.html %}<span>{{ t }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    <p class="concern-note">ひとつでも当てはまる方は、まずはご相談ください。</p>
+  </div>
+</section>
+
+<section class="area-sec sec--white">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">SERVICES</p>
+      <h2 class="sec-title">当事務所がお手伝いできること</h2>
+    </div>
+    {%- if page.service_groups %}
+    <div class="service-groups">
+      {%- for g in page.service_groups %}
+      <div>
+        <h3 class="group-title">{{ g.title }}</h3>
+        <ul class="service-list service-list--1">
+          {%- for t in g.items %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <ul class="service-list">
+      {%- for t in page.services %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- if page.advisory %}
+    <div class="advisory">
+      <div class="advisory-head">
+        <p class="eyebrow">ADVISORY</p>
+        <h3>顧問契約で<br>お受けできること</h3>
+      </div>
+      <ul class="check-list">
+        {%- for t in page.advisory %}
+        <li>{% include check.svg.html %}<span>{{ t }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- assign info = page.info %}
+<section class="area-sec sec--beige">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">{{ info.en }}</p>
+      <h2 class="sec-title">{{ info.title }}</h2>
+    </div>
+    {%- if info.type == "table" %}
+    <table class="deadline-table">
+      <thead><tr><th scope="col">手続き</th><th scope="col">期限</th></tr></thead>
+      <tbody>
+        {%- for r in info.rows %}
+        <tr><th scope="row">{{ r.name }}</th><td>{{ r.limit }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- else %}
+    <div class="callout">
+      {%- if info.intro %}<p class="callout-intro">{{ info.intro }}</p>{% endif %}
+      <ul class="dot-list">
+        {%- for t in info.items %}<li><span>{{ t }}</span></li>{% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if info.source %}
+    <p class="source"><a href="{{ info.source.url }}" target="_blank" rel="noopener">{{ info.source.text }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="area-sec sec--white">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">FLOW</p>
+      <h2 class="sec-title">{{ page.flow_title }}</h2>
+    </div>
+    <ol class="timeline">
+      {%- for s in page.flow %}
+      <li>
+        <div class="tl-mark"><span class="tl-no">{{ forloop.index }}</span></div>
+        <div class="tl-body">
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="area-sec sec--beige">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">FEES</p>
+      <h2 class="sec-title">費用の目安</h2>
+    </div>
+    <table class="fee-table">
+      <thead><tr><th scope="col">ご依頼の内容</th><th scope="col">{{ page.fee_columns[0] }}</th><th scope="col">{{ page.fee_columns[1] }}</th></tr></thead>
+      <tbody>
+        {%- for f in page.fees %}
+        <tr>
+          <th scope="row">{{ f.name }}</th>
+          <td data-label="{{ page.fee_columns[0] }}"><span>{{ f.fee1 | replace: "［　］", blank_html }}</span></td>
+          <td data-label="{{ page.fee_columns[1] }}"><span>{{ f.fee2 | replace: "［　］", blank_html }}</span></td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <div class="fee-foot">
+      <div>
+        <span><strong>法律相談料：</strong>初回1時間5,500円（税込）、2回目以降は30分ごとに5,500円（税込）</span>
+        <span>※金額はいずれも税込です。具体的な金額は事案によって異なります。ご依頼の前に、費用の見込みをご説明します。</span>
+      </div>
+      <a class="link-more" href="{{ '/#fees' | relative_url }}">弁護士費用について →</a>
+    </div>
+  </div>
+</section>
+
+<section class="area-sec sec--white">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="sec-title">よくあるご質問</h2>
+    </div>
+    <div class="faq">
+      {%- for f in page.faq %}
+      <div class="faq-item">
+        <div class="faq-q"><span class="qa-mark" aria-hidden="true">Q</span><h3>{{ f.q }}</h3></div>
+        <div class="faq-a"><span class="qa-mark" aria-hidden="true">A</span><p>{{ f.a }}</p></div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="area-sec area-sec--others sec--beige">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">OTHER AREAS</p>
+      <h2 class="sec-title">ほかの取扱分野</h2>
+    </div>
+    <div class="other-areas">
+      {%- for a in site.data.areas %}
+      {%- capture url %}/areas/{{ a.slug }}/{% endcapture %}
+      {%- if url != page.permalink %}
+      <a href="{{ url | relative_url }}"><span class="no">{{ a.number }}</span><span class="name">{{ a.name }}</span><span class="arrow" aria-hidden="true">→</span></a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- capture cta_title %}{{ page.title }}のことでお困りの方へ{% endcapture %}
+{% include cta.html area=true title=cta_title text="まずはお気軽にご相談ください。初回相談は1時間5,500円（税込）です。<br>平日は20時まで、土曜もご相談いただけます。" %}

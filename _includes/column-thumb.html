@@ -1,0 +1,10 @@
+{%- assign cat = site.data.categories | where: "name", include.post.category | first -%}
+{%- if include.post.image and include.post.image != "/assets/img/ogp.jpg" -%}
+<div class="thumb"><img src="{{ include.post.image | relative_url }}" alt="" loading="lazy"></div>
+{%- else -%}
+<div class="thumb" aria-hidden="true">
+  <span class="thumb-line"></span>
+  <span class="thumb-label">{{ cat.label | default: "コラム" }}</span>
+  <span class="thumb-en">{{ cat.en | default: "COLUMN" }}</span>
+</div>
+{%- endif -%}

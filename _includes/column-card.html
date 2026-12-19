@@ -1,0 +1,26 @@
+{%- assign p = include.post -%}
+{%- assign summary = p.description | default: p.excerpt | strip_html | strip_newlines | truncate: 90 -%}
+{%- if include.featured %}
+<a class="feature" href="{{ p.url | relative_url }}">
+  <div class="feature-thumb">
+    {% include column-thumb.html post=p %}
+    <span class="badge-new">新着</span>
+  </div>
+  <div class="feature-body">
+    {% include column-meta.html post=p %}
+    <h2>{{ p.title }}</h2>
+    <p>{{ summary }}</p>
+    <span class="read-more">続きを読む →</span>
+  </div>
+</a>
+{%- else %}
+<a class="col-card" href="{{ p.url | relative_url }}">
+  {% include column-thumb.html post=p %}
+  <div class="col-card-body">
+    {% include column-meta.html post=p %}
+    <h3>{{ p.title }}</h3>
+    <p>{{ summary }}</p>
+    <span class="read-more">続きを読む →</span>
+  </div>
+</a>
+{%- endif %}

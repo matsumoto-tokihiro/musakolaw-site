@@ -1,0 +1,24 @@
+---
+title: お問い合わせを受け付けました
+permalink: /contact/thanks/
+noindex: true
+sitemap: false
+hide_bar: true
+---
+{% include page-band.html en="CONTACT" title="お問い合わせ・ご相談予約" crumb="送信完了" %}
+<div class="wrap wrap--form form-page">
+  <ol class="form-steps" aria-label="お問い合わせの手順">
+    <li><span class="no">1</span><span>入力</span></li>
+    <li class="bar" aria-hidden="true"></li>
+    <li><span class="no">2</span><span>確認</span></li>
+    <li class="bar" aria-hidden="true"></li>
+    <li aria-current="step"><span class="no">3</span><span>完了</span></li>
+  </ol>
+  <div class="done-card">
+    <span class="done-mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <h2>お問い合わせを受け付けました</h2>
+    <p>お問い合わせいただき、ありがとうございます。内容を確認のうえ、ご希望の日時を調整して当事務所からご連絡します。</p>
+    <p class="done-note">3営業日以内に連絡がない場合は、お手数ですがお電話（<a href="tel:{{ site.office.tel_link }}">{{ site.office.tel }}</a>）でお問い合わせください。</p>
+    <a class="f-btn" href="{{ '/' | relative_url }}">トップページへ戻る</a>
+  </div>
+</div>

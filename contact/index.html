@@ -1,0 +1,164 @@
+---
+title: お問い合わせ・ご相談予約
+permalink: /contact/
+description: 武蔵小山法律事務所へのお問い合わせ・ご相談予約のフォームです。送信後、ご希望の日時を調整のうえ当事務所からご連絡します。
+hide_bar: true
+---
+{% include page-band.html en="CONTACT" title="お問い合わせ・ご相談予約" %}
+{%- assign gf = site.google_form %}
+<div class="wrap wrap--form form-page" id="contact-app"
+     data-action="{{ gf.action }}"
+     data-thanks="{{ '/contact/thanks/' | relative_url }}">
+
+  <ol class="form-steps" aria-label="お問い合わせの手順">
+    <li data-step="1" aria-current="step"><span class="no">1</span><span>入力</span></li>
+    <li class="bar" aria-hidden="true"></li>
+    <li data-step="2"><span class="no">2</span><span>確認</span></li>
+    <li class="bar" aria-hidden="true"></li>
+    <li data-step="3"><span class="no">3</span><span>完了</span></li>
+  </ol>
+
+  <!-- 入力画面 -->
+  <div id="step-input">
+    <div class="form-note">
+      <h2>フォームでのご予約について</h2>
+      <ul>
+        <li>送信後、ご希望の日時を調整のうえ、当事務所からご連絡します。ご相談の日時は、このご連絡をもって確定します。</li>
+        <li>お急ぎの場合は、お電話（<a href="tel:{{ site.office.tel_link }}">{{ site.office.tel }}</a>）でご予約ください。</li>
+        <li>法律相談料は、初回は1時間5,500円（税込）、2回目以降は30分ごとに5,500円（税込）です。</li>
+        <li>フォームを送信しただけで、ご依頼（委任契約）が成立することはありません。</li>
+      </ul>
+    </div>
+
+    <noscript><p class="f-summary show">このフォームを使うには、ブラウザのJavaScriptを有効にしてください。お電話（{{ site.office.tel }}）でもご予約いただけます。</p></noscript>
+
+    <form class="form-card" id="contact-form" novalidate>
+      <p class="f-summary" id="f-summary" role="alert" tabindex="-1">入力内容に不備があります。赤く表示された項目をご確認ください。</p>
+
+      <div class="f-row" data-field="name">
+        <label class="f-label" for="f-name">お名前<span class="req">必須</span></label>
+        <div class="f-field">
+          <input class="f-input" id="f-name" name="name" type="text" autocomplete="name" placeholder="例）山田 太郎" required data-label="お名前" data-entry="{{ gf.entry.name }}">
+          <p class="f-error">お名前を入力してください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="kana">
+        <label class="f-label" for="f-kana">ふりがな<span class="req">必須</span></label>
+        <div class="f-field">
+          <input class="f-input" id="f-kana" name="kana" type="text" placeholder="例）やまだ たろう" required data-label="ふりがな" data-entry="{{ gf.entry.kana }}">
+          <p class="f-error">ふりがなを入力してください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="tel">
+        <label class="f-label" for="f-tel">電話番号<span class="req">必須</span></label>
+        <div class="f-field">
+          <input class="f-input" id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" required data-label="電話番号" data-entry="{{ gf.entry.tel }}" data-check="tel">
+          <p class="f-error">電話番号を正しく入力してください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="email">
+        <label class="f-label" for="f-mail">メールアドレス<span class="req">必須</span></label>
+        <div class="f-field">
+          <input class="f-input" id="f-mail" name="email" type="email" autocomplete="email" placeholder="例）example@example.com" required data-label="メールアドレス" data-entry="{{ gf.entry.email }}" data-check="email">
+          <p class="f-error">メールアドレスを正しく入力してください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="contact">
+        <span class="f-label" id="l-contact">ご希望の連絡方法<span class="req">必須</span></span>
+        <div class="f-field">
+          <div class="f-radios" role="radiogroup" aria-labelledby="l-contact" data-label="ご希望の連絡方法" data-entry="{{ gf.entry.contact }}">
+            <label><input type="radio" name="contact" value="電話" checked>電話</label>
+            <label><input type="radio" name="contact" value="メール">メール</label>
+            <label><input type="radio" name="contact" value="どちらでもよい">どちらでもよい</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="area">
+        <label class="f-label" for="f-area">ご相談の分野<span class="req">必須</span></label>
+        <div class="f-field">
+          <select class="f-input" id="f-area" name="area" required data-label="ご相談の分野" data-entry="{{ gf.entry.area }}">
+            <option value="">選択してください</option>
+            <option>相続・遺言</option>
+            <option>離婚・親子</option>
+            <option>不動産・賃貸トラブル</option>
+            <option>労働問題</option>
+            <option>企業法務・顧問契約</option>
+            <option>成年後見</option>
+            <option>借金問題</option>
+            <option>交通事故</option>
+            <option>その他</option>
+          </select>
+          <p class="f-error">ご相談の分野を選んでください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="other_party">
+        <label class="f-label" for="f-other">相手方のお名前<span class="opt">任意</span></label>
+        <div class="f-field">
+          <input class="f-input" id="f-other" name="other_party" type="text" placeholder="例）山田 次郎／株式会社〇〇" data-label="相手方のお名前" data-entry="{{ gf.entry.other_party }}">
+          <p class="f-help">利益相反（すでに相手方からご相談を受けていないか）の確認のためにお伺いします。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="date1">
+        <span class="f-label" id="l-date">ご希望の相談日時<span class="req">必須</span></span>
+        <div class="f-field f-dates" role="group" aria-labelledby="l-date">
+          <div class="f-date">
+            <label for="f-date1">第1希望</label>
+            <input class="f-input" id="f-date1" name="date1" type="text" placeholder="例）1月20日（水）18時以降" required data-label="第1希望" data-entry="{{ gf.entry.date1 }}">
+          </div>
+          <div class="f-date">
+            <label for="f-date2">第2希望（任意）</label>
+            <input class="f-input" id="f-date2" name="date2" type="text" placeholder="例）1月23日（土）午前中" data-label="第2希望" data-entry="{{ gf.entry.date2 }}">
+          </div>
+          <div class="f-date">
+            <label for="f-date3">第3希望（任意）</label>
+            <input class="f-input" id="f-date3" name="date3" type="text" placeholder="例）1月25日（月）19時以降" data-label="第3希望" data-entry="{{ gf.entry.date3 }}">
+          </div>
+          <p class="f-error">第1希望の日時を入力してください。</p>
+          <p class="f-help">受付時間は、平日9:00〜20:00、土曜9:00〜17:00です（日曜・祝日は休みですが、ご要望に応じて対応します）。ご希望の日時に添えない場合もありますので、あらかじめご了承ください。</p>
+        </div>
+      </div>
+
+      <div class="f-row" data-field="body">
+        <label class="f-label" for="f-body">ご相談内容の概要<span class="req">必須</span></label>
+        <div class="f-field">
+          <textarea class="f-input" id="f-body" name="body" rows="6" placeholder="例）父が亡くなり、兄弟で遺産の分け方を話し合っていますが、意見が合わず困っています。" required data-label="ご相談内容の概要" data-entry="{{ gf.entry.body }}"></textarea>
+          <p class="f-error">ご相談内容の概要を入力してください。</p>
+          <p class="f-help">詳しいご事情は面談で伺います。ここでは概要のみご記入ください。</p>
+        </div>
+      </div>
+
+      <div class="f-submit" data-field="agree">
+        <label class="f-agree">
+          <input type="checkbox" id="f-agree" name="agree">
+          <span><a href="{{ '/privacy/' | relative_url }}" target="_blank" rel="noopener">プライバシーポリシー</a>（ご相談内容に含まれる要配慮個人情報の取扱いを含みます）に同意する</span>
+        </label>
+        <p class="f-error" id="agree-error">送信するには、プライバシーポリシーへの同意が必要です。</p>
+        <p class="f-agree-note">ご相談の内容には、病歴や犯罪被害など、法律上配慮が必要な個人情報が含まれることがあります。<br>お送りいただいた情報は、プライバシーポリシーに従い、ご相談への対応に必要な範囲でのみ取り扱います。</p>
+        <button type="submit" class="f-btn">入力内容を確認する</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 確認画面 -->
+  <div id="step-confirm" hidden>
+    <p class="confirm-lead">以下の内容で送信します。よろしければ「この内容で送信する」を押してください。</p>
+    <div class="form-card confirm-card">
+      <p class="f-summary" id="send-error" role="alert" tabindex="-1"></p>
+      <dl class="confirm-dl" id="confirm-list"></dl>
+      <div class="confirm-actions">
+        <button type="button" class="f-btn f-btn--back" id="btn-back">← 修正する</button>
+        <button type="button" class="f-btn f-btn--send" id="btn-send">この内容で送信する</button>
+      </div>
+    </div>
+  </div>
+
+  <iframe name="gf-target" id="gf-target" title="送信用" hidden></iframe>
+</div>
+<script src="{{ '/assets/js/contact.js' | relative_url }}" defer></script>

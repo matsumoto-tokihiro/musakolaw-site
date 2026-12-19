@@ -1,0 +1,7 @@
+<nav class="chips" aria-label="分野で絞り込む">
+  <span class="chips-label">分野で探す</span>
+  <a class="chip" href="{{ '/columns/' | relative_url }}"{% unless include.current %} aria-current="page"{% endunless %}>すべて</a>
+  {%- for c in site.data.categories %}
+  <a class="chip" href="{{ '/columns/category/' | append: c.slug | append: '/' | relative_url }}"{% if include.current == c.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>
+  {%- endfor %}
+</nav>

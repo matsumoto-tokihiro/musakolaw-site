@@ -1,0 +1,232 @@
+---
+# トップページ
+---
+<section class="hero">
+  <picture class="hero-img">
+    <source media="(max-width: 767px)" srcset="{{ '/assets/img/hero-musashikoyama-sp.jpg' | relative_url }}">
+    <img src="{{ '/assets/img/hero-musashikoyama.jpg' | relative_url }}" alt="武蔵小山駅 西口の駅前" width="1920" height="1570" fetchpriority="high">
+  </picture>
+  <div class="wrap hero-body">
+    <p class="hero-eyebrow">武蔵小山駅から徒歩3分、地域密着の法律事務所</p>
+    <h1 class="hero-title">法的トラブルを抱える方の心に、<br>明かりを灯す<br>法律事務所をめざして。</h1>
+    <p class="hero-lead">相続、離婚、不動産、会社のこと。武蔵小山・戸越銀座を中心に、地域の個人の方や中小企業の身近な相談先として、2014年の開業以来さまざまなご相談をお受けしています。</p>
+    <div class="hero-actions">
+      <a class="hero-tel" href="tel:{{ site.office.tel_link }}"><small>お電話でのご予約</small><strong>{{ site.office.tel }}</strong></a>
+      <a class="hero-form" href="{{ '/contact/' | relative_url }}">フォームでご相談予約 →</a>
+    </div>
+  </div>
+</section>
+
+<div class="info-band">
+  <div class="wrap">
+    <p class="info-lead">相続、離婚、不動産、会社のこと。武蔵小山・戸越銀座を中心に、地域の個人の方や中小企業の身近な相談先として、2014年の開業以来さまざまなご相談をお受けしています。</p>
+    <ul class="info-list">
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><strong>平日20時まで</strong>・土曜もご相談可</span>
+      </li>
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/></svg>
+        <span>東急目黒線 <strong>武蔵小山駅 徒歩3分</strong></span>
+      </li>
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l6 8 6-8M12 12v8M8 13h8M8 16.5h8"/></svg>
+        <span>初回相談 <strong>1時間5,500円</strong>（税込）</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<section class="sec sec--white" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FEATURES</p>
+      <h2 class="sec-title">当事務所の特徴</h2>
+    </div>
+    <ol class="points">
+      <li>
+        <span class="point-no">POINT 1</span>
+        <h3>武蔵小山に根ざした、身近な法律事務所</h3>
+        <p>都内の法律事務所の多くは都心部に集まっています。当事務所は武蔵小山に事務所を構え、地域の方が遠くまで出向かずに相談できる、身近な相談先でありたいと考えています。</p>
+      </li>
+      <li>
+        <span class="point-no">POINT 2</span>
+        <h3>平日は夜20時まで、土曜もご相談いただけます</h3>
+        <p>平日は9時から20時まで、土曜は9時から17時までご相談をお受けしています。日曜・祝日も、ご要望に応じて対応します。お仕事帰りや週末にもご利用ください。</p>
+      </li>
+      <li>
+        <span class="point-no">POINT 3</span>
+        <h3>区議会議員の経験を生かし、わかりやすく丁寧に対応します</h3>
+        <p>2019年から品川区議会議員として、区の制度や行政の仕組みに携わりながら、地域の皆さまから寄せられるさまざまなご相談に耳を傾けてきました。その経験を生かし、お話をじっくり伺ったうえで、わかりやすく丁寧にご説明します。役所の手続きや行政とのやり取りが関わるご相談もお受けします。</p>
+      </li>
+    </ol>
+    <div class="office-photos">
+      <img src="{{ '/assets/img/office-exterior.jpg' | relative_url }}" alt="武蔵小山法律事務所の外観と代表弁護士 松本常広" width="1200" height="900" loading="lazy" style="object-position: 50% 40%">
+      <img src="{{ '/assets/img/office-interior.jpg' | relative_url }}" alt="事務所の内観" width="1200" height="900" loading="lazy" style="object-position: 50% 55%">
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--beige" id="areas">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">PRACTICE AREAS</p>
+      <h2 class="sec-title">主な取扱分野</h2>
+      <p class="sec-lead">個人の方の身近なトラブルから、会社の日常的な法律問題まで幅広くお受けしています。なかでも、次の5つの分野に力を入れています。</p>
+    </div>
+    <div class="area-cards">
+      {%- for a in site.data.areas %}
+      <a class="area-card" href="{{ '/areas/' | append: a.slug | append: '/' | relative_url }}">
+        <div class="area-card-head">
+          <span class="area-no">{{ a.number }}</span>
+          <h3>{{ a.name }}</h3>
+        </div>
+        <p>{{ a.summary }}</p>
+        <ul class="tags">
+          {%- for t in a.tags %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <span class="more">詳しく見る →</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      {%- endfor %}
+      <div class="area-card area-card--other">
+        <h3>そのほかの取扱分野</h3>
+        <p>上記のほかにも、次のようなご相談をお受けしています。</p>
+        <ul class="tags">
+          <li>成年後見</li>
+          <li>借金問題（自己破産・個人再生・任意整理）</li>
+          <li>金銭トラブル（貸金・債権回収）</li>
+          <li>消費者問題（悪質商法・ネット通販）</li>
+          <li>交通事故</li>
+          <li>インターネット上の誹謗中傷</li>
+          <li>近隣トラブル</li>
+          <li>刑事事件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white" id="lawyer">
+  <div class="wrap lawyer">
+    <div class="lawyer-photo">
+      <picture>
+        <source media="(max-width: 767px)" srcset="{{ '/assets/img/lawyer-tight.jpg' | relative_url }}">
+        <img src="{{ '/assets/img/lawyer.jpg' | relative_url }}" alt="代表弁護士 松本常広" width="900" height="1200" loading="lazy">
+      </picture>
+    </div>
+    <div class="sec-head">
+      <p class="eyebrow">LAWYER</p>
+      <h2 class="sec-title">弁護士紹介</h2>
+    </div>
+    <div class="lawyer-name">
+      <small>代表弁護士</small>
+      <strong>松本 常広</strong>
+      <small>まつもと ときひろ／東京弁護士会所属</small>
+    </div>
+    <div class="lawyer-body">
+      <p>「弁護士に相談するのは敷居が高い」と感じている方は少なくありません。困りごとが大きくなる前に、気軽に立ち寄って相談できる。そんな地域の法律事務所でありたいと思っています。</p>
+      <dl class="career">
+        <dt>2005年</dt><dd>一橋大学社会学部卒業。民間企業に勤務</dd>
+        <dt>2010年</dt><dd>早稲田大学大学院法務研究科（法科大学院）修了</dd>
+        <dt>2011年</dt><dd>弁護士登録。法律事務所、国会議員事務所（政策担当）に勤務</dd>
+        <dt>2014年</dt><dd>武蔵小山法律事務所を開業</dd>
+        <dt>2019年</dt><dd>品川区議会議員（〜2027年）</dd>
+      </dl>
+      <div class="book">
+        <span>著書</span>
+        <span>『“地域密着型”モデルで勝ち抜く 実践！法律事務所経営マニュアル』（ぎょうせい）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--beige" id="fees">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FEES</p>
+      <h2 class="sec-title">弁護士費用</h2>
+    </div>
+    <div class="fees">
+      <div class="fee-main">
+        <h3>法律相談料</h3>
+        <p class="fee-price"><span>初回 1時間</span><strong>5,500円</strong><span>（税込）</span></p>
+        <p>2回目以降は30分ごとに5,500円（税込）</p>
+        <p class="fee-note">ご依頼後の打合せには、相談料はかかりません。</p>
+      </div>
+      <dl class="fee-list">
+        <div><dt>着手金</dt><dd>ご依頼時にお支払いいただく費用です。事件の経済的利益の額などをもとに算定します。</dd></div>
+        <div><dt>報酬金</dt><dd>事件の終了時に、得られた経済的利益や解決の程度に応じてお支払いいただく費用です。</dd></div>
+        <div><dt>日当</dt><dd>遠方の裁判所への出廷や出張が必要な場合にかかることがあります。</dd></div>
+        <div><dt>実費</dt><dd>戸籍謄本などの取得費用、裁判所に納める印紙・郵便切手代などです。ご依頼時に概算をお預かりすることがあります。</dd></div>
+      </dl>
+    </div>
+    <p class="fees-note">※具体的な金額は事案によって異なります。お気軽にお問い合わせください。</p>
+  </div>
+</section>
+
+<section class="sec sec--white" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FLOW</p>
+      <h2 class="sec-title">ご相談の流れ</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-no">STEP 1</span>
+        <h3>予約のお申込み・日時の調整</h3>
+        <p>お電話またはお問い合わせフォームからご連絡ください。お名前、ご連絡先、ご希望の日時、ご相談内容の概要をお伺いし、ご相談の日時を調整します。</p>
+      </li>
+      <li>
+        <span class="step-no">STEP 2</span>
+        <h3>法律相談</h3>
+        <p>事務所でお話を伺います。契約書、借用書、戸籍謄本、登記事項証明書など、関係しそうな書類は迷ったらお持ちください。</p>
+      </li>
+      <li>
+        <span class="step-no">STEP 3</span>
+        <h3>ご依頼</h3>
+        <p>正式にご依頼いただく場合は、委任契約書と委任状を作成し、契約書をお渡しします。着手金のお支払いをもって業務を開始します。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--beige sec--news" id="news">
+  <div class="wrap news">
+    <div class="news-head">
+      <p class="eyebrow">NEWS</p>
+      <h2 class="sec-title">お知らせ</h2>
+      <a class="link-more" href="{{ '/news/' | relative_url }}">一覧を見る →</a>
+    </div>
+    <div class="news-body">
+      {%- include news-list.html limit=3 %}
+      <a class="link-more more-sp" href="{{ '/news/' | relative_url }}">お知らせの一覧を見る →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white" id="access">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">ACCESS</p>
+      <h2 class="sec-title">事務所案内・アクセス</h2>
+    </div>
+    <div class="access">
+      <dl class="access-dl">
+        <dt>事務所名</dt><dd>{{ site.office.name }}</dd>
+        <dt>所在地</dt><dd>{{ site.office.postal }}<br>{{ site.office.address | replace: " ", ' <span class="nw">' }}</span></dd>
+        <dt>最寄り駅</dt><dd>東急目黒線「武蔵小山駅」から徒歩3分</dd>
+        <dt>電話</dt><dd><a href="tel:{{ site.office.tel_link }}">{{ site.office.tel }}</a></dd>
+        <dt>FAX</dt><dd>{{ site.office.fax }}</dd>
+        <dt>受付時間</dt><dd>{{ site.office.hours }}</dd>
+        <dt>定休日</dt><dd>{{ site.office.closed }}</dd>
+      </dl>
+      <div class="access-map">
+        <iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E5%B0%8F%E5%B1%B1%E5%8F%B0%E4%B8%80%E4%B8%81%E7%9B%AE21%E7%95%AA12%E5%8F%B7&amp;z=17&amp;hl=ja&amp;output=embed" title="武蔵小山法律事務所の地図（Googleマップ）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p><a class="link-more" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E5%B0%8F%E5%B1%B1%E5%8F%B0%E4%B8%80%E4%B8%81%E7%9B%AE21%E7%95%AA12%E5%8F%B7" target="_blank" rel="noopener">Googleマップで開く →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include cta.html %}

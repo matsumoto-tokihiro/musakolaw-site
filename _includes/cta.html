@@ -1,0 +1,14 @@
+{%- comment -%} 相談予約の帯。include.title / include.text を渡すと文言を変えられます {%- endcomment -%}
+<section class="cta{% if include.area %} cta--area{% endif %}" id="contact">
+  <div class="wrap cta-inner">
+    <h2>{{ include.title | default: "まずはお気軽にご相談ください" }}</h2>
+    <p>{{ include.text | default: "ご相談のご予約は、お電話またはお問い合わせフォームで承っています。" }}</p>
+    <div class="cta-actions">
+      <a class="cta-tel" href="tel:{{ site.office.tel_link }}">
+        <small>お電話（{{ site.office.hours }}）</small>
+        <strong>{{ site.office.tel }}</strong>
+      </a>
+      <a class="cta-form" href="{{ '/contact/' | relative_url }}">フォームでご相談予約 →</a>
+    </div>
+  </div>
+</section>
