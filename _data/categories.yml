@@ -24,10 +24,6 @@
   slug: kigyou
   label: 企業法務
   en: CORPORATE
-- name: 成年後見
-  slug: kouken
-  label: 成年後見
-  en: GUARDIANSHIP
 - name: その他
   slug: sonota
   label: 法律

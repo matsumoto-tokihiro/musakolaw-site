@@ -24,7 +24,7 @@ Jekyll で作られ、GitHub Pages で https://office.musakolaw.com/ に公開�
   description: 一覧やGoogle検索に出る紹介文（100〜120字程度）
   ---
   ```
-  - `category` は次の7つから1つを**この文字どおり**に：相続・遺言／離婚・親子／不動産・賃貸／労働問題／企業法務／成年後見／その他（`_data/categories.yml` の name）
+  - `category` は次の6つから1つを**この文字どおり**に：相続・遺言／離婚・親子／不動産・賃貸／労働問題／企業法務／その他（`_data/categories.yml` の name）
   - 任意：`image:`（一覧のサムネイル写真）、`updated: YYYY-MM-DD`（更新日）
 - 本文の書き方：
   - 見出しは `##`、小見出しは `###`。`#`（大見出し）は使わない（タイトルが大見出しになるため）。
@@ -66,7 +66,7 @@ Jekyll で作られ、GitHub Pages で https://office.musakolaw.com/ に公開�
 
 ## 公開前の確認
 
-1. `category` が7つのどれかと完全に一致しているか。
+1. `category` が6つのどれかと完全に一致しているか。
 2. 画像のファイル名と本文中のパスが一致しているか。
 3. 可能なら `jekyll build` でエラーが出ないことを確かめる（Ruby/Jekyll がない環境では、front matter の `---` と字下げを目で確認）。
 4. 松本さんの了承を得てから、日本語のコミットメッセージ（例：`コラム追加：遺言書を残す重要性`）で commit・push。
