@@ -92,7 +92,7 @@ description: 大家さんや管理会社から、突然「家賃を値上げし�
 
 ### (1) まずは調停から
 
-家賃の増額をめぐる争いでは、いきなり裁判を起こすのではなく、原則として、まず簡易裁判所に調停を申し立てなければなりません（[民事調停法](https://www.japaneselawtranslation.go.jp/ja/laws/view/2732/ja)24条の2。調停前置といいます）。
+家賃の増額をめぐる争いでは、いきなり裁判を起こすのではなく、原則として、まず簡易裁判所に調停を申し立てなければなりません（[民事調停法](https://laws.e-gov.go.jp/law/326AC1000000222)24条の2。調停前置といいます）。
 
 ![賃料増額の手続の流れを示す図。1 値上げの通知、2 話し合い、3 簡易裁判所での調停、4 裁判（訴訟）、5 判決と進む。話し合い、調停、裁判のどの段階でも、合意できればそこで解決する。判決が確定するまで、借主は相当と考える額を払い続ける]({{ '/assets/img/column-chinryo-neage-3.png' | relative_url }})
 
@@ -142,7 +142,7 @@ description: 大家さんや管理会社から、突然「家賃を値上げし�
 
 - [借地借家法（e-Gov法令検索）](https://laws.e-gov.go.jp/law/403AC0000000090)
 - [民法（e-Gov法令検索）](https://laws.e-gov.go.jp/law/129AC0000000089)
-- [民事調停法（日本法令外国語訳データベースシステム）](https://www.japaneselawtranslation.go.jp/ja/laws/view/2732/ja)
+- [民事調停法（e-Gov法令検索）](https://laws.e-gov.go.jp/law/326AC1000000222)
 - [令和7年度の消費生活相談の概要（東京都消費生活総合センター）](https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/tokei/documents/1sodannogaiyo.pdf)
 - [2022・2023年度の相談件数：家賃値上げの通知「慎重な対応」呼びかけ（withnews）](https://topics.smt.docomo.ne.jp/article/withnews/business/withnews-9026032600004?page=2)
 - [賃貸住宅の家賃値上げトラブルに注意！（東京都消費生活総合センター）](https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/kinkyu/documents/yatinn_neage.pdf)
