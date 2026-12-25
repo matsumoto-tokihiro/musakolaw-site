@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+{% if page.seo_title %}<title>{{ page.seo_title | escape }} | {{ site.title | escape }}</title>
+{% seo title=false %}{% else %}{% seo %}{% endif %}
 <meta name="format-detection" content="telephone=no">
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#8B1E2D">
