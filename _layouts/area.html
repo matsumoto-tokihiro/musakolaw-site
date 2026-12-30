@@ -190,7 +190,29 @@ layout: default
   </div>
 </section>
 
-<section class="area-sec area-sec--others sec--beige">
+{%- if page.local %}
+<section class="area-sec sec--beige">
+  <div class="wrap">
+    <div class="sec-head sec-head--sm">
+      <p class="eyebrow">SHINAGAWA</p>
+      <h2 class="sec-title">{{ page.local.title }}</h2>
+    </div>
+    <div class="callout">
+      <p class="callout-intro">{{ page.local.intro }}</p>
+      <dl class="local-list">
+        {%- for i in page.local.items %}
+        <div>
+          <dt>{{ i.name }}</dt>
+          <dd>{{ i.text }}{% if i.url %}<a class="local-source" href="{{ i.url }}" target="_blank" rel="noopener">出典：{{ i.source }}</a>{% endif %}</dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="area-sec area-sec--others {% if page.local %}sec--white{% else %}sec--beige{% endif %}">
   <div class="wrap">
     <div class="sec-head sec-head--sm">
       <p class="eyebrow">OTHER AREAS</p>
