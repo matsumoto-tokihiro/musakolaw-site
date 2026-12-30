@@ -1,0 +1,44 @@
+{%- comment %} Googleなどの検索エンジン向けの情報です。画面には表示されません。 {% endcomment -%}
+{%- if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "{{ '/#office' | absolute_url }}",
+  "name": {{ site.office.name | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ '/assets/img/office-exterior.jpg' | absolute_url }}",
+  "telephone": "+81-{{ site.office.tel | remove_first: '0' }}",
+  "faxNumber": "+81-{{ site.office.fax | remove_first: '0' }}",
+  "foundingDate": "{{ site.office.since }}",
+  "address": {
+    "@type": "PostalAddress",
+    "postalCode": "{{ site.office.postal | remove: '〒' }}",
+    "addressCountry": "JP",
+    "addressRegion": "東京都",
+    "addressLocality": "品川区",
+    "streetAddress": {{ site.office.address | remove: '東京都品川区' | jsonify }}
+  },
+  "areaServed": { "@type": "AdministrativeArea", "name": "東京都品川区" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+  ],
+  "founder": { "@type": "Person", "name": {{ site.office.lawyer | remove: ' ' | jsonify }}, "jobTitle": "弁護士", "memberOf": { "@type": "Organization", "name": "東京弁護士会" } }
+}
+</script>
+{%- elsif page.layout == "area" or page.layout == "post" %}
+{%- if page.layout == "area" %}{% assign crumb_name = "取扱分野" %}{% assign crumb_url = "/#areas" %}{% else %}{% assign crumb_name = "コラム" %}{% assign crumb_url = "/columns/" %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "トップ", "item": "{{ '/' | absolute_url }}" },
+    { "@type": "ListItem", "position": 2, "name": "{{ crumb_name }}", "item": "{{ crumb_url | absolute_url }}" },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+  ]
+}
+</script>
+{%- endif %}

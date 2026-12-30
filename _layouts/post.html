@@ -32,6 +32,17 @@ layout: default
         </div>
         <div class="article-foot">
           <p class="article-note">このコラムは、掲載日時点の法令や裁判例をもとにした一般的な情報提供であり、個別の事案についての法的助言ではありません。具体的なご事情については、法律相談でお尋ねください。</p>
+          {%- assign area = site.data.areas | where: "slug", cat.slug | first %}
+          <div class="article-area">
+            {%- if area %}
+            {%- capture area_url %}/areas/{{ area.slug }}/{% endcapture %}
+            <p>品川区・武蔵小山駅徒歩3分の当事務所では、{{ area.name }}のご相談をお受けしています。</p>
+            <a class="link-more" href="{{ area_url | relative_url }}">{{ area.name }}のご相談と費用の目安 →</a>
+            {%- else %}
+            <p>品川区・武蔵小山駅徒歩3分の当事務所では、身近なトラブルから会社の法律問題まで、ご相談をお受けしています。</p>
+            <a class="link-more" href="{{ '/#areas' | relative_url }}">取扱分野の一覧を見る →</a>
+            {%- endif %}
+          </div>
           <div class="article-author">
             <img src="{{ '/assets/img/lawyer-tight.jpg' | relative_url }}" alt="弁護士 松本常広" width="96" height="120" loading="lazy">
             <div>

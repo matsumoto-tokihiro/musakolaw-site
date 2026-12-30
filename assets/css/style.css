@@ -413,6 +413,8 @@ h1, h2, h3 { word-break: auto-phrase; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
 .article-foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; }
 .article-note { margin: 0; font-size: 13px; color: var(--sub); background: var(--bg); padding: 14px 18px; border-radius: 4px; }
+.article-area { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.article-area p { margin: 0; font-size: 14px; }
 .article-author { display: flex; gap: 20px; align-items: flex-start; }
 .article-author img { width: 96px; height: 120px; object-fit: cover; object-position: 50% 25%; border-radius: 4px; flex: 0 0 auto; }
 .article-author div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
